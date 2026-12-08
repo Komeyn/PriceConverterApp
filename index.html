@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مبدل قیمت و ماشین‌حساب طلا</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #0f172a);
+      --secondary-bg: var(--tg-theme-secondary-bg-color, #1e293b);
+      --text: var(--tg-theme-text-color, #f1f5f9);
+      --hint: var(--tg-theme-hint-color, #94a3b8);
+      --accent: var(--tg-theme-button-color, #3b82f6);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(148, 163, 184, 0.16);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --gold: #f59e0b;
+      --gold-bg: rgba(245, 158, 11, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* هدر و برندینگ */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--hint);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .icon-btn {
+      background: var(--secondary-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* تب‌های اصلی */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--secondary-bg);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--hint);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* کارت‌ها */
+    .card {
+      background: var(--secondary-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--hint);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ورودی‌ها */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--hint);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .amount-input {
+      font-size: 20px !important;
+      font-weight: 800 !important;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--bg);
+      color: var(--hint);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* انتخابگر مبدأ و مقصد */
+    .pair-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: end;
+      margin-top: 12px;
+    }
+
+    .swap-btn {
+      width: 42px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swap-btn:active {
+      transform: rotate(180deg);
+      transition: transform 0.2s;
+    }
+
+    /* باکس نتیجه اصلی */
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      cursor: pointer;
+    }
+
+    .result-label {
+      font-size: 12px;
+      color: var(--hint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .result-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 4px 0;
+      direction: ltr;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .result-meta {
+      font-size: 11.5px;
+      color: var(--hint);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* گرید معادل هم‌زمان */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .multi-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .multi-item:active {
+      border-color: var(--accent);
+    }
+
+    .multi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--hint);
+      margin-bottom: 4px;
+    }
+
+    .multi-val {
+      font-size: 14px;
+      font-weight: 800;
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* نشانگر درصد تغییر */
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .badge-up {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .badge-down {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .badge-flat {
+      color: var(--hint);
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    /* فرم‌های ۲ ستونه */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    .breakdown-total {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--gold-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .breakdown-total .total-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* تابلو نرخ‌ها */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pill {
+      background: var(--bg);
+      color: var(--hint);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .rate-row:last-child {
+      border-bottom: none;
+    }
+
+    .rate-name {
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .rate-sym {
+      font-size: 11px;
+      color: var(--hint);
+    }
+
+    .rate-price-col {
+      text-align: left;
+    }
+
+    .rate-toman {
+      font-weight: 800;
+      font-size: 13.5px;
+      direction: ltr;
+    }
+
+    .rate-sub {
+      font-size: 11px;
+      color: var(--hint);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    /* فوتر ثابت برندینگ کانال */
+    .channel-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--secondary-bg);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 520px;
+      margin: 0 auto;
+      z-index: 20;
+    }
+
+    .channel-info {
+      font-size: 12px;
+    }
+
+    .channel-info strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .channel-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .error-banner {
+      background: var(--red-bg);
+      border: 1px solid var(--red);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .num-ltr {
+      direction: ltr;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- هدر -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-title" id="appTitle">مبدل هوشمند قیمت</div>
+        <div class="brand-sub">
+          <span class="live-dot"></span>
+          <span>بروزرسانی: <span id="lastUpdated">در حال دریافت...</span></span>
+        </div>
+      </div>
+      <button class="icon-btn" id="refreshBtn" onclick="loadRates(true)">🔄 بروزرسانی</button>
+    </div>
+
+    <div class="error-banner" id="errorBanner"></div>
+
+    <!-- تب‌های ناوبری -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="converter">💱 مبدل ارز</button>
+      <button class="tab-btn" data-tab="gold">⚜️ طلا و سکه</button>
+      <button class="tab-btn" data-tab="board">📊 تابلو نرخ‌ها</button>
+    </div>
+
+    <!-- تب ۱: مبدل هم‌زمان -->
+    <section id="tab-converter" class="tab-panel active">
+      <div class="card">
+        <label class="field-label" for="amountInput">مبلغ یا مقدار مورد نظر</label>
+        <input id="amountInput" class="amount-input" type="text" inputmode="decimal" value="100" placeholder="مثلاً 100" />
+        <div class="chips">
+          <button class="chip" onclick="setAmount(1)">1</button>
+          <button class="chip" onclick="setAmount(10)">10</button>
+          <button class="chip" onclick="setAmount(100)">100</button>
+          <button class="chip" onclick="setAmount(1000)">1,000</button>
+          <button class="chip" onclick="setAmount(1000000)">1M</button>
+        </div>
+
+        <div class="pair-row">
+          <div>
+            <label class="field-label" for="fromAsset">از (مبدأ)</label>
+            <select id="fromAsset"></select>
+          </div>
+          <button class="swap-btn" onclick="swapAssets()" title="جابه‌جایی">⇄</button>
+          <div>
+            <label class="field-label" for="toAsset">به (مقصد)</label>
+            <select id="toAsset"></select>
+          </div>
+        </div>
+
+        <div class="result-box" onclick="copyMainResult()">
+          <div class="result-label">
+            <span id="resultTitle">نتیجه تبدیل</span>
+            <span>📋 لمس برای کپی</span>
+          </div>
+          <div class="result-value" id="resultValue">---</div>
+          <div class="result-meta">
+            <span id="unitRateInfo">---</span>
+            <span id="sourceChangeBadge"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>⚡ معادل هم‌زمان در بازارهای اصلی</span>
+          <span style="font-size:11px">لمس = انتخاب مقصد</span>
+        </div>
+        <div class="multi-grid" id="multiGrid"></div>
+      </div>
+    </section>
+
+    <!-- تب ۲: ماشین‌حساب تخصصی طلا و حباب سکه -->
+    <section id="tab-gold" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>🧮 محاسبه قیمت خرید طلای زینتی / آبشده</span>
+          <span id="liveGold18Badge" class="badge badge-flat">---</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="goldWeight">وزن طلا (گرم)</label>
+            <input id="goldWeight" type="text" inputmode="decimal" value="5" />
+          </div>
+          <div>
+            <label class="field-label" for="goldKarat">عیار طلا</label>
+            <select id="goldKarat">
+              <option value="18" selected>۱۸ عیار (۷۵۰)</option>
+              <option value="24">۲۴ عیار (۹۹۹)</option>
+              <option value="21">۲۱ عیار (۸۷۵)</option>
+              <option value="17">۱۷ عیار (آبشده ۷۰۵)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="ojratType">نوع اجرت ساخت</label>
+            <select id="ojratType">
+              <option value="percent" selected>درصدی (%)</option>
+              <option value="toman">تومانی (به ازای هر گرم)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="ojratVal">مقدار اجرت</label>
+            <input id="ojratVal" type="text" inputmode="decimal" value="12" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="profitPct">سود فروشنده (%)</label>
+            <input id="profitPct" type="text" inputmode="decimal" value="7" />
+          </div>
+          <div>
+            <label class="field-label" for="taxPct">مالیات بر اجرت و سود (%)</label>
+            <input id="taxPct" type="text" inputmode="decimal" value="9" />
+          </div>
+        </div>
+
+        <div style="margin-top: 8px;">
+          <div class="breakdown-row">
+            <span>قیمت طلای خام</span>
+            <strong class="num-ltr" id="calcRawGold">---</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>اجرت ساخت</span>
+            <strong class="num-ltr" id="calcOjrat">---</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>سود فروشنده</span>
+            <strong class="num-ltr" id="calcProfit">---</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>مالیات (روی اجرت + سود)</span>
+            <strong class="num-ltr" id="calcTax">---</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-total">
+          <div>
+            <div style="font-weight:700; font-size:13px;">مبلغ نهایی قابل پرداخت</div>
+            <div style="font-size:11.5px; color:var(--hint);" id="calcTotalUsd">معادل دلاری: ---</div>
+          </div>
+          <div class="total-num num-ltr" id="calcTotalToman">---</div>
+        </div>
+      </div>
+
+      <!-- کارت حباب سکه و تبدیل واحدهای وزنی -->
+      <div class="card">
+        <div class="card-title"><span>🪙 حباب سکه امامی و تبدیل واحدهای طلا</span></div>
+        <div class="breakdown-row">
+          <span>قیمت بازار سکه امامی</span>
+          <strong class="num-ltr" id="coinMarketPrice">---</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>ارزش ذاتی (بر اساس اونس و دلار)</span>
+          <strong class="num-ltr" id="coinIntrinsicPrice">---</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>حباب تقریبی سکه امامی</span>
+          <strong id="coinBubbleInfo">---</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>معادل وزن واردشده به مثقال (مظنه ۱۷)</span>
+          <strong class="num-ltr" id="weightToMesghal">---</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>معادل وزن واردشده به اونس ۲۴ عیار</span>
+          <strong class="num-ltr" id="weightToOunce">---</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب ۳: تابلو نرخ‌ها -->
+    <section id="tab-board" class="tab-panel">
+      <div class="card">
+        <input id="boardSearch" type="text" placeholder="🔍 جستجو در نرخ‌ها (مثلاً دلار، بیت‌کوین، سکه...)" />
+        <div class="filter-pills">
+          <button class="pill active" data-cat="all">همه</button>
+          <button class="pill" data-cat="fiat">💸 ارزها</button>
+          <button class="pill" data-cat="gold">⚜️ طلا و سکه</button>
+          <button class="pill" data-cat="crypto">💎 ارز دیجیتال</button>
+        </div>
+        <div id="ratesBoardList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- فوتر برندینگ کانال -->
+  <div class="channel-footer">
+    <div class="channel-info">
+      <strong id="footerChannelName">کانال گزارشگر قیمت</strong>
+      <span style="color: var(--hint);" id="footerChannelHandle">@YourChannel</span>
+    </div>
+    <button class="channel-btn" onclick="openChannel()">عضویت در کانال</button>
+  </div>
+
+  <div class="toast" id="toast">کپی شد!</div>
+
+  <script>
+    // ==========================================================
+    // تنظیمات برندینگ کانال (این بخش را مطابق کانال خودتان ویرایش کنید)
+    // ==========================================================
+    const APP_CONFIG = {
+      appTitle: "مبدل هوشمند قیمت",
+      channelName: "گزارشگر قیمت و اخبار",
+      channelUsername: "@YourChannelUsername", // یوزرنیم کانال شما
+      channelUrl: "https://t.me/YourChannelUsername", // لینک کانال شما
+    };
+
+    const MULTI_VIEW_KEYS = ["irt", "usd", "eur", "aed", "usdt", "geram18", "sekee", "btc"];
+    const CATEGORY_LABELS = {
+      fiat: "ارزهای رایج",
+      gold: "طلا، سکه و فلزات",
+      crypto: "ارزهای دیجیتال",
+    };
+
+    let RATES_DATA = null;
+    let ACTIVE_BOARD_CAT = "all";
+    let LAST_RAW_RESULT = "";
+
+    // اتصال به SDK تلگرام
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    // اعمال برندینگ
+    document.getElementById("appTitle").textContent = APP_CONFIG.appTitle;
+    document.getElementById("footerChannelName").textContent = APP_CONFIG.channelName;
+    document.getElementById("footerChannelHandle").textContent = APP_CONFIG.channelUsername;
+
+    // تبدیل اعداد فارسی و عربی به انگلیسی هنگام تایپ
+    function parseNum(str) {
+      if (typeof str === "number") return isFinite(str) ? str : 0;
+      const normalized = String(str || "")
+        .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/[,،\s]/g, "");
+      const num = parseFloat(normalized);
+      return isFinite(num) ? num : 0;
+    }
+
+    function formatNumber(val, assetId = "") {
+      if (!isFinite(val)) return "0";
+      const absVal = Math.abs(val);
+      let maxDecimals = 2;
+      if (assetId === "irt" || absVal >= 10000) maxDecimals = 0;
+      else if (absVal >= 100) maxDecimals = 2;
+      else if (absVal >= 1) maxDecimals = 4;
+      else maxDecimals = 6;
+
+      return val.toLocaleString("en-US", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: maxDecimals,
+      });
+    }
+
+    function formatToman(val) {
+      return Math.round(val).toLocaleString("en-US") + " تومان";
+    }
+
+    function renderChangeBadge(change) {
+      const c = Number(change || 0);
+      if (c > 0) return `<span class="badge badge-up">+${c.toFixed(2)}%</span>`;
+      if (c < 0) return `<span class="badge badge-down">${c.toFixed(2)}%</span>`;
+      return `<span class="badge badge-flat">0.0%</span>`;
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function openChannel() {
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(APP_CONFIG.channelUrl);
+      } else {
+        window.open(APP_CONFIG.channelUrl, "_blank");
+      }
+    }
+
+    // دریافت نرخ‌ها از rates.json
+    async function loadRates(manual = false) {
+      const errEl = document.getElementById("errorBanner");
+      errEl.style.display = "none";
+      if (manual) document.getElementById("refreshBtn").textContent = "⏳ ...";
+
+      try {
+        const resp = await fetch(`./rates.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error("فایل rates.json هنوز ساخته نشده است.");
+        RATES_DATA = await resp.json();
+
+        document.getElementById("lastUpdated").textContent = RATES_DATA.updated_jalali || "نامشخص";
+        populateSelects();
+        updateConversion();
+        updateGoldCalculator();
+        renderBoard();
+
+        if (manual) showToast("نرخ‌ها به‌روزرسانی شد");
+      } catch (e) {
+        errEl.style.display = "block";
+        errEl.textContent = "خطا در دریافت فایل نرخ‌ها. مطمئن شوید اکشن Update MiniApp Rates حداقل یک‌بار در گیت‌هاب اجرا شده باشد.";
+      } finally {
+        if (manual) document.getElementById("refreshBtn").textContent = "🔄 بروزرسانی";
+      }
+    }
+
+    function populateSelects() {
+      const fromEl = document.getElementById("fromAsset");
+      const toEl = document.getElementById("toAsset");
+      const prevFrom = fromEl.value || "usd";
+      const prevTo = toEl.value || "irt";
+
+      const buildOptions = () => {
+        let html = "";
+        ["fiat", "gold", "crypto"].forEach((cat) => {
+          html += `<optgroup label="${CATEGORY_LABELS[cat]}">`;
+          Object.entries(RATES_DATA.rates).forEach(([key, item]) => {
+            if (item.category === cat) {
+              html += `<option value="${key}">${item.name} (${item.symbol})</option>`;
+            }
+          });
+          html += `</optgroup>`;
+        });
+        return html;
+      };
+
+      const optionsHtml = buildOptions();
+      fromEl.innerHTML = optionsHtml;
+      toEl.innerHTML = optionsHtml;
+
+      fromEl.value = RATES_DATA.rates[prevFrom] ? prevFrom : "usd";
+      toEl.value = RATES_DATA.rates[prevTo] ? prevTo : "irt";
+    }
+
+    function setAmount(val) {
+      document.getElementById("amountInput").value = val;
+      updateConversion();
+    }
+
+    function swapAssets() {
+      const fromEl = document.getElementById("fromAsset");
+      const toEl = document.getElementById("toAsset");
+      const temp = fromEl.value;
+      fromEl.value = toEl.value;
+      toEl.value = temp;
+      updateConversion();
+    }
+
+    function updateConversion() {
+      if (!RATES_DATA) return;
+      const amount = parseNum(document.getElementById("amountInput").value);
+      const fromKey = document.getElementById("fromAsset").value;
+      const toKey = document.getElementById("toAsset").value;
+
+      const fromItem = RATES_DATA.rates[fromKey];
+      const toItem = RATES_DATA.rates[toKey];
+      if (!fromItem || !toItem) return;
+
+      const totalToman = amount * fromItem.toman;
+      const converted = toItem.toman > 0 ? totalToman / toItem.toman : 0;
+      const unitRate = toItem.toman > 0 ? fromItem.toman / toItem.toman : 0;
+
+      LAST_RAW_RESULT = formatNumber(converted, toKey);
+      document.getElementById("resultTitle").textContent = `${formatNumber(amount, fromKey)} ${fromItem.name} =`;
+      document.getElementById("resultValue").textContent = `${LAST_RAW_RESULT} ${toItem.symbol}`;
+      document.getElementById("unitRateInfo").textContent = `نرخ واحد: 1 ${fromItem.symbol} = ${formatNumber(unitRate, toKey)} ${toItem.symbol}`;
+      document.getElementById("sourceChangeBadge").innerHTML = renderChangeBadge(fromItem.change);
+
+      // رندر گرید معادل هم‌زمان
+      const multiGrid = document.getElementById("multiGrid");
+      multiGrid.innerHTML = MULTI_VIEW_KEYS
+        .filter((k) => RATES_DATA.rates[k] && k !== fromKey)
+        .map((k) => {
+          const item = RATES_DATA.rates[k];
+          const val = item.toman > 0 ? totalToman / item.toman : 0;
+          return `
+            <div class="multi-item" onclick="selectTarget('${k}')">
+              <div class="multi-top">
+                <span>${item.name}</span>
+                ${renderChangeBadge(item.change)}
+              </div>
+              <div class="multi-val">${formatNumber(val, k)} <span style="font-size:11px;color:var(--hint)">${item.symbol}</span></div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function selectTarget(key) {
+      document.getElementById("toAsset").value = key;
+      updateConversion();
+      showToast(`مقصد روی ${RATES_DATA.rates[key].name} تنظیم شد`);
+    }
+
+    function copyMainResult() {
+      if (!LAST_RAW_RESULT) return;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(LAST_RAW_RESULT).then(() => showToast("نتیجه تبدیل کپی شد"));
+      } else {
+        showToast("کپی در این مرورگر پشتیبانی نمی‌شود");
+      }
+    }
+
+    // ماشین‌حساب طلا و حباب سکه
+    function updateGoldCalculator() {
+      if (!RATES_DATA || !RATES_DATA.rates.geram18) return;
+
+      const g18Price = RATES_DATA.rates.geram18.toman;
+      const dollarToman = RATES_DATA.dollar_toman || (RATES_DATA.rates.usd ? RATES_DATA.rates.usd.toman : 1);
+
+      document.getElementById("liveGold18Badge").textContent = `۱۸ عیار: ${formatToman(g18Price)}`;
+
+      const weight = parseNum(document.getElementById("goldWeight").value);
+      const karat = parseNum(document.getElementById("goldKarat").value) || 18;
+      const ojratType = document.getElementById("ojratType").value;
+      const ojratVal = parseNum(document.getElementById("ojratVal").value);
+      const profitPct = parseNum(document.getElementById("profitPct").value);
+      const taxPct = parseNum(document.getElementById("taxPct").value);
+
+      const gramPriceByKarat = g18Price * (karat / 18);
+      const rawGold = weight * gramPriceByKarat;
+      const ojratAmount = ojratType === "percent" ? rawGold * (ojratVal / 100) : weight * ojratVal;
+      const profitAmount = (rawGold + ojratAmount) * (profitPct / 100);
+      // طبق قانون مالیات بر ارزش افزوده، مالیات فقط به اجرت و سود فروشنده تعلق می‌گیرد
+      const taxAmount = (ojratAmount + profitAmount) * (taxPct / 100);
+      const totalToman = rawGold + ojratAmount + profitAmount + taxAmount;
+      const totalUsd = dollarToman > 0 ? totalToman / dollarToman : 0;
+
+      document.getElementById("calcRawGold").textContent = formatToman(rawGold);
+      document.getElementById("calcOjrat").textContent = formatToman(ojratAmount);
+      document.getElementById("calcProfit").textContent = formatToman(profitAmount);
+      document.getElementById("calcTax").textContent = formatToman(taxAmount);
+      document.getElementById("calcTotalToman").textContent = formatToman(totalToman);
+      document.getElementById("calcTotalUsd").textContent = `معادل حدود ${formatNumber(totalUsd, "usd")} دلار`;
+
+      // تبدیل واحدهای وزنی طلا
+      const weightIn18 = weight * (karat / 18);
+      const weightIn24 = weight * (karat / 24);
+      document.getElementById("weightToMesghal").textContent = `${(weightIn18 / 4.3318).toFixed(3)} مثقال`;
+      document.getElementById("weightToOunce").textContent = `${(weightIn24 / 31.1035).toFixed(4)} اونس`;
+
+      // محاسبه حباب سکه امامی (وزن 8.133 گرم با عیار 900)
+      const sekee = RATES_DATA.rates.sekee;
+      const ons = RATES_DATA.rates.ons;
+      if (sekee && ons && ons.usd > 0) {
+        const intrinsic = ((8.133 * 0.9) / 31.1034768) * ons.usd * dollarToman;
+        const bubble = sekee.toman - intrinsic;
+        const bubblePct = intrinsic > 0 ? (bubble / intrinsic) * 100 : 0;
+        document.getElementById("coinMarketPrice").textContent = formatToman(sekee.toman);
+        document.getElementById("coinIntrinsicPrice").textContent = formatToman(intrinsic);
+        const cls = bubble >= 0 ? "badge-down" : "badge-up";
+        document.getElementById("coinBubbleInfo").innerHTML =
+          `<span class="num-ltr">${formatToman(bubble)}</span> <span class="badge ${cls}">${bubblePct.toFixed(1)}%</span>`;
+      }
+    }
+
+    // تابلو نرخ‌ها
+    function renderBoard() {
+      if (!RATES_DATA) return;
+      const q = document.getElementById("boardSearch").value.trim().toLowerCase();
+      const listEl = document.getElementById("ratesBoardList");
+
+      const rows = Object.entries(RATES_DATA.rates)
+        .filter(([key, item]) => {
+          if (key === "irt") return false;
+          if (ACTIVE_BOARD_CAT !== "all" && item.category !== ACTIVE_BOARD_CAT) return false;
+          if (q && !item.name.toLowerCase().includes(q) && !item.symbol.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .map(([key, item]) => {
+          const usdSub = item.category === "crypto" || key === "ons"
+            ? `$${formatNumber(item.usd, "usd")}`
+            : "";
+          return `
+            <div class="rate-row" onclick="jumpToConverter('${key}')">
+              <div>
+                <div class="rate-name">${item.name}</div>
+                <div class="rate-sym">${item.symbol}</div>
+              </div>
+              <div class="rate-price-col">
+                <div class="rate-toman">${formatToman(item.toman)}</div>
+                <div class="rate-sub">
+                  ${usdSub ? `<span>${usdSub}</span>` : ""}
+                  ${renderChangeBadge(item.change)}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+      listEl.innerHTML = rows.length ? rows.join("") : `<div style="text-align:center;color:var(--hint);padding:16px">موردی یافت نشد</div>`;
+    }
+
+    function jumpToConverter(key) {
+      document.getElementById("fromAsset").value = key;
+      document.getElementById("toAsset").value = "irt";
+      document.getElementById("amountInput").value = "1";
+      switchTab("converter");
+      updateConversion();
+      showToast(`${RATES_DATA.rates[key].name} برای تبدیل انتخاب شد`);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabId}`));
+    }
+
+    // رویدادها
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        ACTIVE_BOARD_CAT = pill.dataset.cat;
+        renderBoard();
+      });
+    });
+
+    ["amountInput", "fromAsset", "toAsset"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateConversion);
+      document.getElementById(id).addEventListener("change", updateConversion);
+    });
+
+    ["goldWeight", "goldKarat", "ojratType", "ojratVal", "profitPct", "taxPct"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateGoldCalculator);
+      document.getElementById(id).addEventListener("change", updateGoldCalculator);
+    });
+
+    document.getElementById("boardSearch").addEventListener("input", renderBoard);
+
+    loadRates();
+  </script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
-  "updated_jalali": "1405/09/27 - 13:24",
-  "updated_iso": "2026-12-18T13:24:42.814384+03:30",
+  "updated_jalali": "1405/09/27 - 19:29",
+  "updated_iso": "2026-12-18T19:29:19.477574+03:30",
   "dollar_toman": 286500.0,
-  "usdt_toman": 294603.0,
+  "usdt_toman": 293401.0,
   "rates": {
     "irt": {
       "name": "تومان ایران",
@@ -136,9 +136,9 @@
       "name": "اونس جهانی طلا",
       "symbol": "XAU",
       "category": "gold",
-      "toman": 1045607535.0,
-      "usd": 3649.59,
-      "change": -1.62
+      "toman": 1041401715.0,
+      "usd": 3634.91,
+      "change": -2.03
     },
     "silver_999": {
       "name": "نقره ۹۹۹ (گرم)",
@@ -152,55 +152,55 @@
       "name": "تتر",
       "symbol": "USDT",
       "category": "crypto",
-      "toman": 294603.0,
+      "toman": 293401.0,
       "usd": 1.0,
-      "change": 0.24
+      "change": -0.17
     },
     "btc": {
       "name": "بیت‌کوین",
       "symbol": "BTC",
       "category": "crypto",
-      "toman": 13116364848.51,
-      "usd": 44522.17,
-      "change": -3.61
+      "toman": 13216820176.95,
+      "usd": 45046.95,
+      "change": -2.4
     },
     "eth": {
       "name": "اتریوم",
       "symbol": "ETH",
       "category": "crypto",
-      "toman": 421382455.02,
-      "usd": 1430.34,
-      "change": -4.39
+      "toman": 434914170.32,
+      "usd": 1482.32,
+      "change": -0.73
     },
     "bnb": {
       "name": "بایننس کوین",
       "symbol": "BNB",
       "category": "crypto",
-      "toman": 127480610.16,
-      "usd": 432.72,
-      "change": -3.32
+      "toman": 128964409.55,
+      "usd": 439.55,
+      "change": -1.72
     },
     "sol": {
       "name": "سولانا",
       "symbol": "SOL",
       "category": "crypto",
-      "toman": 16270923.69,
-      "usd": 55.23,
-      "change": -5.03
+      "toman": 16459796.1,
+      "usd": 56.1,
+      "change": -3.4
     },
     "trx": {
       "name": "ترون",
       "symbol": "TRX",
       "category": "crypto",
-      "toman": 82745.0533,
-      "usd": 0.28087,
-      "change": -0.06
+      "toman": 82571.7437,
+      "usd": 0.28143,
+      "change": 0.14
     },
     "ton": {
       "name": "تون‌کوین",
       "symbol": "TON",
       "category": "crypto",
-      "toman": 483148.92,
+      "toman": 481177.64,
       "usd": 1.64,
       "change": 0.0
     }

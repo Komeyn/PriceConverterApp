@@ -1,6 +1,6 @@
 {
-  "updated_jalali": "1405/09/27 - 03:13",
-  "updated_iso": "2026-12-18T03:13:49.924179+03:30",
+  "updated_jalali": "1405/09/27 - 06:35",
+  "updated_iso": "2026-12-18T06:35:16.536339+03:30",
   "dollar_toman": 286500.0,
   "usdt_toman": 293897.0,
   "rates": {
@@ -136,9 +136,9 @@
       "name": "اونس جهانی طلا",
       "symbol": "XAU",
       "category": "gold",
-      "toman": 1057477230.0,
-      "usd": 3691.02,
-      "change": -0.48
+      "toman": 1053953280.0,
+      "usd": 3678.72,
+      "change": -0.81
     },
     "silver_999": {
       "name": "نقره ۹۹۹ (گرم)",
@@ -160,41 +160,41 @@
       "name": "بیت‌کوین",
       "symbol": "BTC",
       "category": "crypto",
-      "toman": 13134492047.6,
-      "usd": 44690.8,
-      "change": -3.22
+      "toman": 13150324278.99,
+      "usd": 44744.67,
+      "change": -3.1
     },
     "eth": {
       "name": "اتریوم",
       "symbol": "ETH",
       "category": "crypto",
-      "toman": 421624636.2,
-      "usd": 1434.6,
-      "change": -4.08
+      "toman": 419920033.6,
+      "usd": 1428.8,
+      "change": -4.51
     },
     "bnb": {
       "name": "بایننس کوین",
       "symbol": "BNB",
       "category": "crypto",
-      "toman": 127757025.9,
-      "usd": 434.7,
-      "change": -2.85
+      "toman": 127295607.61,
+      "usd": 433.13,
+      "change": -3.23
     },
     "sol": {
       "name": "سولانا",
       "symbol": "SOL",
       "category": "crypto",
-      "toman": 16452354.06,
-      "usd": 55.98,
-      "change": -3.63
+      "toman": 16293649.68,
+      "usd": 55.44,
+      "change": -4.64
     },
     "trx": {
       "name": "ترون",
       "symbol": "TRX",
       "category": "crypto",
-      "toman": 81917.7668,
-      "usd": 0.27873,
-      "change": -0.83
+      "toman": 81844.1632,
+      "usd": 0.278479,
+      "change": -0.92
     },
     "ton": {
       "name": "تون‌کوین",

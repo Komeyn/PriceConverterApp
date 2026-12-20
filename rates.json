@@ -1,8 +1,8 @@
 {
-  "updated_jalali": "1405/09/29 - 23:15",
-  "updated_iso": "2026-12-20T23:15:44.925880+03:30",
+  "updated_jalali": "1405/09/30 - 02:26",
+  "updated_iso": "2026-12-21T02:26:59.696470+03:30",
   "dollar_toman": 287290.0,
-  "usdt_toman": 289000.0,
+  "usdt_toman": 288988.0,
   "rates": {
     "irt": {
       "name": "تومان ایران",
@@ -18,7 +18,7 @@
       "category": "fiat",
       "toman": 287290.0,
       "usd": 1.0,
-      "change": -0.07
+      "change": 0.0
     },
     "eur": {
       "name": "یورو اروپا",
@@ -26,7 +26,7 @@
       "category": "fiat",
       "toman": 310500.0,
       "usd": 1.080789,
-      "change": 0.37
+      "change": 0.0
     },
     "gbp": {
       "name": "پوند انگلیس",
@@ -34,7 +34,7 @@
       "category": "fiat",
       "toman": 371230.0,
       "usd": 1.292179,
-      "change": 0.38
+      "change": 0.0
     },
     "aed": {
       "name": "درهم امارات",
@@ -42,7 +42,7 @@
       "category": "fiat",
       "toman": 79257.0,
       "usd": 0.275878,
-      "change": 0.37
+      "change": 0.0
     },
     "try": {
       "name": "لیر ترکیه",
@@ -50,7 +50,7 @@
       "category": "fiat",
       "toman": 5670.0,
       "usd": 0.019736,
-      "change": 0.35
+      "change": 0.0
     },
     "omr": {
       "name": "ریال عمان",
@@ -58,7 +58,7 @@
       "category": "fiat",
       "toman": 755780.0,
       "usd": 2.630722,
-      "change": 0.38
+      "change": 0.0
     },
     "cny": {
       "name": "یوان چین",
@@ -66,7 +66,7 @@
       "category": "fiat",
       "toman": 43360.0,
       "usd": 0.150928,
-      "change": 0.39
+      "change": 0.0
     },
     "jpy": {
       "name": "ین ژاپن",
@@ -74,7 +74,7 @@
       "category": "fiat",
       "toman": 1797.76,
       "usd": 0.006258,
-      "change": 0.37
+      "change": 0.0
     },
     "geram18": {
       "name": "طلای ۱۸ عیار (گرم)",
@@ -82,7 +82,7 @@
       "category": "gold",
       "toman": 24838400.0,
       "usd": 86.457586,
-      "change": -1.47
+      "change": 0.0
     },
     "geram24": {
       "name": "طلای ۲۴ عیار (گرم)",
@@ -90,7 +90,7 @@
       "category": "gold",
       "toman": 33117500.0,
       "usd": 115.275506,
-      "change": -1.47
+      "change": 0.0
     },
     "mesghal": {
       "name": "مثقال طلا (مظنه)",
@@ -98,7 +98,7 @@
       "category": "gold",
       "toman": 107597000.0,
       "usd": 374.524,
-      "change": -1.47
+      "change": 0.0
     },
     "sekee": {
       "name": "سکه امامی",
@@ -106,7 +106,7 @@
       "category": "gold",
       "toman": 248920000.0,
       "usd": 866.441575,
-      "change": -1.1
+      "change": 0.0
     },
     "sekeb": {
       "name": "سکه بهار آزادی",
@@ -114,7 +114,7 @@
       "category": "gold",
       "toman": 244970000.0,
       "usd": 852.692401,
-      "change": -1.0
+      "change": 0.0
     },
     "nim": {
       "name": "نیم سکه",
@@ -122,7 +122,7 @@
       "category": "gold",
       "toman": 129180000.0,
       "usd": 449.650179,
-      "change": -1.11
+      "change": 0.0
     },
     "rob": {
       "name": "ربع سکه",
@@ -130,7 +130,7 @@
       "category": "gold",
       "toman": 69450000.0,
       "usd": 241.741794,
-      "change": -3.12
+      "change": 0.0
     },
     "ons": {
       "name": "اونس جهانی طلا",
@@ -146,61 +146,61 @@
       "category": "gold",
       "toman": 417710.0,
       "usd": 1.453966,
-      "change": -0.55
+      "change": 0.0
     },
     "usdt": {
       "name": "تتر",
       "symbol": "USDT",
       "category": "crypto",
-      "toman": 289000.0,
+      "toman": 288988.0,
       "usd": 1.0,
-      "change": -0.78
+      "change": 0.0
     },
     "btc": {
       "name": "بیت‌کوین",
       "symbol": "BTC",
       "category": "crypto",
-      "toman": 13539155810.0,
-      "usd": 46848.29,
-      "change": -0.35
+      "toman": 13546540800.52,
+      "usd": 46875.79,
+      "change": 0.0
     },
     "eth": {
       "name": "اتریوم",
       "symbol": "ETH",
       "category": "crypto",
-      "toman": 448556900.0,
-      "usd": 1552.1,
-      "change": 0.29
+      "toman": 449705786.32,
+      "usd": 1556.14,
+      "change": 0.0
     },
     "bnb": {
       "name": "بایننس کوین",
       "symbol": "BNB",
       "category": "crypto",
-      "toman": 131021040.0,
-      "usd": 453.36,
-      "change": 0.21
+      "toman": 131264129.36,
+      "usd": 454.22,
+      "change": 0.0
     },
     "sol": {
       "name": "سولانا",
       "symbol": "SOL",
       "category": "crypto",
-      "toman": 17441150.0,
-      "usd": 60.35,
-      "change": 0.84
+      "toman": 17498223.4,
+      "usd": 60.55,
+      "change": 0.0
     },
     "trx": {
       "name": "ترون",
       "symbol": "TRX",
       "category": "crypto",
-      "toman": 81382.0243,
-      "usd": 0.281599,
-      "change": -0.66
+      "toman": 81535.1928,
+      "usd": 0.28214,
+      "change": 0.0
     },
     "ton": {
       "name": "تون‌کوین",
       "symbol": "TON",
       "category": "crypto",
-      "toman": 473960.0,
+      "toman": 473940.32,
       "usd": 1.64,
       "change": 0.0
     }
